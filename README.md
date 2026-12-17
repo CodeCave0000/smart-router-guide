@@ -11,27 +11,28 @@ Smart Router שולח כל משימה של סוכן משנה ב-Claude Code למ
 
 ## הדרך הקלה: להדביק לסוכן
 
-תעתיקו את כל הטקסט שבתיבה, ותדביקו אותו ל-Claude Code (או לכל סוכן קוד אחר במחשב שלכם). הסוכן יבדוק מה חסר, יבקש אישור לפני כל התקנה, ויעבור איתכם על כל השלבים. את ההתחברות ל-Databricks אתם עושים בעצמכם.
+תעתיקו את כל הטקסט שבתיבה, ותדביקו אותו ל-Claude Code (או לכל סוכן קוד אחר במחשב שלכם). הסוכן בודק מה חסר, מתקין לבד את uv ואת ug, ומעדכן את Claude Code אם צריך. הוא עוצר רק פעם אחת: כשצריך להתחבר ל-Databricks. את זה אתם עושים בעצמכם, בדפדפן. בסוף הוא אומר לכם בדיוק מה הותקן.
 
 </div>
 
 ```text
-Help me set up Databricks Smart Router for Claude Code on this computer. Follow the official Databricks docs: https://docs.databricks.com/aws/en/ai-gateway/coding-agent-quickstart and https://docs.databricks.com/aws/en/ai-gateway/smart-router
+Set up Databricks Smart Router for Claude Code on this computer, doing as much of it yourself as you can. Follow the official Databricks docs: https://docs.databricks.com/aws/en/ai-gateway/coding-agent-quickstart and https://docs.databricks.com/aws/en/ai-gateway/smart-router
 
-Before you install anything, tell me what you will install and wait for my OK.
+I am asking you to install what is missing, so you do not need to ask before each step. Stop only where I must act myself (signing in), and at the end tell me in a short list what you installed or changed.
 
-1. Ask me if I have a Databricks workspace in a Unity Gateway supported region. If I do not, stop and tell me that Smart Router works only through Databricks.
-2. Check my Claude Code version with `claude --version`. It must be 2.1.290 or newer. If it is older, tell me how to update it.
-3. Check if uv is installed with `uv --version`. If it is not, install it with the official command for my operating system:
+1. Ask me one question first: do I have a Databricks workspace in a Unity Gateway supported region, and what is its URL? If I do not have one, stop and tell me that Smart Router works only through Databricks.
+2. Run `claude --version`. It must be 2.1.290 or newer. If it is older, run `claude update`, then check again.
+3. Run `uv --version`. If uv is missing, install it with the official command for my operating system:
    - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
    - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-   Then tell me to reopen the terminal if `uv` is still not found.
-4. Install the Unity Gateway CLI with `uv tool install unity-gateway`, then check it with `ug --version`.
-5. Tell me to run `ug configure` myself in my terminal. It asks me to pick my workspace, sign in, and choose Claude Code. Do not type my password or sign in for me.
-6. When I am done, tell me to start Claude Code from my project folder with `ug claude --enable-smart-routing`, and that the Smart Router indicator should show ON.
-7. Show me the commands I can use inside the session: `/smart-router usage`, `/smart-router logs`, `/smart-router off`, `/smart-router on`.
+   If `uv` is still not found in this session, call it by its full path: `~/.local/bin/uv` (Windows: `%USERPROFILE%\.local\bin\uv.exe`).
+4. If `ug --version` already works, run `ug upgrade`. If not, run `uv tool install unity-gateway` (it gets a suitable Python by itself; if it fails on the Python version, run `uv python install 3.12` and try again). Then check with `ug --version` (full path if needed: `~/.local/bin/ug`, Windows: `%USERPROFILE%\.local\bin\ug.exe`).
+5. Signing in is the one step I do. Tell me to open a terminal and run `ug configure --agents claude`, pick my workspace, and sign in in the browser. Never type my password or sign in for me. Wait until I say I am done.
+6. Check that it worked with `ug usage`. If it reports an error, read it, check the docs above, and fix what you can.
+7. Tell me to close this session, open a terminal in my project folder, and start Claude Code with `ug claude --enable-smart-routing`. The Smart Router indicator should show ON.
+8. Show me the commands I can use inside that session: `/smart-router usage`, `/smart-router logs`, `/smart-router off`, `/smart-router on`.
 
-If something fails, read the error, check the docs above, and tell me the exact fix. If routing does not turn on, remind me that my Databricks admin must enable Smart Router and give me EXECUTE access to the candidate models. Note that Smart Routing is in Beta.
+If routing does not turn on, tell me that my Databricks admin must enable Smart Router and give me EXECUTE access to every candidate model, and that I can open `/smart-router logs` to see why. Note that Smart Routing is in Beta.
 ```
 
 <div dir="rtl">
@@ -92,12 +93,13 @@ ug --version
 </div>
 
 ```bash
-ug configure
+ug configure --agents claude
 ```
 
 <div dir="rtl">
 
-הפקודה שואלת שלוש שאלות: תבחרו את סביבת העבודה, תתחברו, ותבחרו את Claude Code ברשימת הסוכנים.
+תבחרו את סביבת העבודה ותתחברו. בזכות `--agents claude`, הפקודה מגדירה ישר את Claude Code, בלי רשימת בחירה.
+כבר התקנתם את ug בעבר? תריצו קודם `ug upgrade`.
 
 ## שלב 4: להפעיל את Claude Code עם Smart Router
 
