@@ -1,0 +1,16 @@
+Help me set up Databricks Smart Router for Claude Code on this computer. Follow the official Databricks docs: https://docs.databricks.com/aws/en/ai-gateway/coding-agent-quickstart and https://docs.databricks.com/aws/en/ai-gateway/smart-router
+
+Before you install anything, tell me what you will install and wait for my OK.
+
+1. Ask me if I have a Databricks workspace in a Unity Gateway supported region. If I do not, stop and tell me that Smart Router works only through Databricks.
+2. Check my Claude Code version with `claude --version`. It must be 2.1.290 or newer. If it is older, tell me how to update it.
+3. Check if uv is installed with `uv --version`. If it is not, install it with the official command for my operating system:
+   - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+   Then tell me to reopen the terminal if `uv` is still not found.
+4. Install the Unity Gateway CLI with `uv tool install unity-gateway`, then check it with `ug --version`.
+5. Tell me to run `ug configure` myself in my terminal. It asks me to pick my workspace, sign in, and choose Claude Code. Do not type my password or sign in for me.
+6. When I am done, tell me to start Claude Code from my project folder with `ug claude --enable-smart-routing`, and that the Smart Router indicator should show ON.
+7. Show me the commands I can use inside the session: `/smart-router usage`, `/smart-router logs`, `/smart-router off`, `/smart-router on`.
+
+If something fails, read the error, check the docs above, and tell me the exact fix. If routing does not turn on, remind me that my Databricks admin must enable Smart Router and give me EXECUTE access to the candidate models. Note that Smart Routing is in Beta.
